@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Remove="..\NeedUtilsLiteX\**" />
+  </ItemGroup>
+
+  <!-- Need Utils Lite: the same code as the main app, built with the LITE flag, which hides the Buffs and Damage meter features. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <AssemblyName>NeedUtilsLite</AssemblyName>
+    <RootNamespace>SpeedUtils</RootNamespace>
+    <Version>0.1.5</Version>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DefineConstants>$(DefineConstants);LITE</DefineConstants>
+
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <ApplicationIcon Condition="Exists('..\app.ico')">..\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Shared source code from the main project (everything except its own build output and this folder). -->
+    <!-- Packet capture and the damage meter are not part of Lite. -->
+    <Compile Include="..\**\*.cs" Exclude="..\bin\**;..\obj\**;..\NeedUtilsLite\**;..\NeedUtilsLite - Copy\**;..\NeedUtilsLiteX\**;..\tests\**;..\UI\WikiPage.cs;..\Core\WikiServer.cs;..\Core\Wiki\**;..\Core\Meter\**\*.cs;..\UI\MeterPage.cs;..\UI\OverlayForm.cs" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <!-- Client add-ons (.asi) and their default settings, installed from the Client mods page. Put the files in ..\Mods. -->
+    <EmbeddedResource Include="..\Mods\*.asi;..\Mods\*.ini" LogicalName="NeedMods.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Mods\ddraw.dll" LogicalName="NeedMods.ddraw.dll" Condition="Exists('..\Mods\ddraw.dll')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\Core\Meter\drops.tsv" LogicalName="SpeedUtils.drops.tsv" />
+    <EmbeddedResource Include="..\Core\Meter\items.tsv" LogicalName="SpeedUtils.items.tsv" />
+    <EmbeddedResource Include="..\Core\jobs.tsv" LogicalName="SpeedUtils.jobs.tsv" />
+  </ItemGroup>
+
+</Project>

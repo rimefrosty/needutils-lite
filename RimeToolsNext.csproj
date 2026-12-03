@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <AssemblyName>NeedUtils</AssemblyName>
+    <RootNamespace>SpeedUtils</RootNamespace>
+    <Version>0.1.5</Version>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <!-- Release packaging: `dotnet publish -c Release` produces one self-contained RimeToolsNext.exe. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+
+    <!-- App icon: run make-icon.ps1 once to create app.ico from rimetools_ico.png. The build still works without it. -->
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Windows' in-box packet capture (ETW). Needed because raw sockets do not receive inbound TCP on all adapters. -->
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.1.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Skill id -> English name, generated from rAthena db/re/skill_db.yml. -->
+    <EmbeddedResource Include="Core\Meter\skills.tsv" LogicalName="SpeedUtils.skills.tsv" />
+    <!-- Monster / item / drop rate in 1/10000, from rAthena db/re/mob_db.yml (tools/generate-rathena-data.ps1). -->
+    <EmbeddedResource Include="Core\Meter\drops.tsv" LogicalName="SpeedUtils.drops.tsv" />
+    <!-- Item names and descriptions for the drops page, from NEEDRO's English item info (tools\generate-item-info.ps1). -->
+    <EmbeddedResource Include="Core\Meter\items.tsv" LogicalName="SpeedUtils.items.tsv" />
+    <EmbeddedResource Include="Core\jobs.tsv" LogicalName="SpeedUtils.jobs.tsv" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Lite build has its own project (NeedUtilsLite\NeedUtilsLite.csproj); keep its files out of this one. -->
+    <Compile Remove="NeedUtilsLite\**" />
+    <EmbeddedResource Remove="NeedUtilsLite\**" />
+    <None Remove="NeedUtilsLite\**" />
+    <!-- The wiki was removed from the app; its source files are kept out of the build. -->
+    <Compile Remove="UI\WikiPage.cs" />
+    <Compile Remove="Core\WikiServer.cs" />
+    <Compile Remove="Core\Wiki\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="NeedUtilsLiteX\**" />
+    <EmbeddedResource Remove="NeedUtilsLiteX\**" />
+    <None Remove="NeedUtilsLiteX\**" />
+  </ItemGroup>
+
+</Project>

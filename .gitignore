@@ -1,0 +1,28 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Local build and release outputs
+NeedUtilsLite - Copy/
+NeedUtilsLiteX/
+*.binlog
+*.sha256
+
+# Local workspaces and retired material
+.freebuff/
+.superpowers/
+_archive/
+docs/superpowers/
+
+# Retired in-app wiki sources are excluded from both builds
+UI/WikiPage.cs
+Core/WikiServer.cs
+Core/Wiki/
+
+# User- and session-specific project notes
+PROJECT_STATUS.md
+AGENT_HANDOFF.md
+TEST_PLAN_0.1.5.md
+PROJECT_MAP.md
+Mods/NeedMapOverlay.rar
